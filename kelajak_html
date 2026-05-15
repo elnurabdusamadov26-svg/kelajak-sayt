@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kampaniya Pro</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', sans-serif; color: #222; }
+
+    /* NAV */
+    nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 60px; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      position: sticky; top: 0; z-index: 100;
+    }
+    .logo { font-size: 1.5rem; font-weight: 700; color: #4f46e5; }
+    nav ul { list-style: none; display: flex; gap: 30px; }
+    nav ul a { text-decoration: none; color: #444; font-weight: 500; transition: color .2s; }
+    nav ul a:hover { color: #4f46e5; }
+    .nav-btn {
+      background: #4f46e5; color: #fff; padding: 10px 24px;
+      border-radius: 8px; text-decoration: none; font-weight: 600; transition: background .2s;
+    }
+    .nav-btn:hover { background: #3730a3; }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+      color: #fff; text-align: center; padding: 110px 20px 90px;
+    }
+    .hero h1 { font-size: 3rem; font-weight: 800; margin-bottom: 20px; line-height: 1.2; }
+    .hero p { font-size: 1.2rem; max-width: 600px; margin: 0 auto 36px; opacity: .9; }
+    .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: #fff; color: #4f46e5; padding: 14px 36px;
+      border-radius: 10px; font-weight: 700; font-size: 1rem;
+      text-decoration: none; transition: transform .2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-outline {
+      border: 2px solid #fff; color: #fff; padding: 14px 36px;
+      border-radius: 10px; font-weight: 700; font-size: 1rem;
+      text-decoration: none; transition: background .2s;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.15); }
+
+    /* STATS */
+    .stats {
+      display: flex; justify-content: center; gap: 60px; flex-wrap: wrap;
+      padding: 50px 20px; background: #f8f7ff;
+    }
+    .stat { text-align: center; }
+    .stat h2 { font-size: 2.4rem; color: #4f46e5; font-weight: 800; }
+    .stat p { color: #666; margin-top: 4px; }
+
+    /* FEATURES */
+    .features { padding: 80px 60px; text-align: center; }
+    .features h2 { font-size: 2rem; font-weight: 700; margin-bottom: 10px; }
+    .features .sub { color: #666; margin-bottom: 50px; }
+    .cards { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; }
+    .card {
+      background: #fff; border: 1px solid #e5e7eb; border-radius: 16px;
+      padding: 36px 28px; width: 280px; transition: box-shadow .2s;
+    }
+    .card:hover { box-shadow: 0 8px 30px rgba(79,70,229,0.15); }
+    .card .icon { font-size: 2.4rem; margin-bottom: 16px; }
+    .card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; }
+    .card p { color: #666; font-size: .95rem; line-height: 1.6; }
+
+    /* HOW IT WORKS */
+    .how { background: #f8f7ff; padding: 80px 60px; text-align: center; }
+    .how h2 { font-size: 2rem; font-weight: 700; margin-bottom: 50px; }
+    .steps { display: flex; gap: 30px; justify-content: center; flex-wrap: wrap; }
+    .step { width: 220px; }
+    .step-num {
+      width: 52px; height: 52px; background: #4f46e5; color: #fff;
+      border-radius: 50%; font-size: 1.3rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;
+    }
+    .step h3 { font-weight: 700; margin-bottom: 8px; }
+    .step p { color: #666; font-size: .9rem; line-height: 1.6; }
+
+    /* TESTIMONIALS */
+    .testimonials { padding: 80px 60px; text-align: center; }
+    .testimonials h2 { font-size: 2rem; font-weight: 700; margin-bottom: 50px; }
+    .testi-cards { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; }
+    .testi {
+      background: #fff; border: 1px solid #e5e7eb; border-radius: 16px;
+      padding: 30px; width: 300px; text-align: left;
+    }
+    .stars { color: #f59e0b; font-size: 1.1rem; margin-bottom: 12px; }
+    .testi p { color: #444; font-size: .95rem; line-height: 1.7; margin-bottom: 16px; }
+    .testi-author { display: flex; align-items: center; gap: 12px; }
+    .avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: #4f46e5; color: #fff; display: flex;
+      align-items: center; justify-content: center; font-weight: 700;
+    }
+    .author-info strong { display: block; font-size: .95rem; }
+    .author-info span { color: #888; font-size: .85rem; }
+
+    /* CTA */
+    .cta {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #fff; text-align: center; padding: 90px 20px;
+    }
+    .cta h2 { font-size: 2.2rem; font-weight: 800; margin-bottom: 16px; }
+    .cta p { font-size: 1.1rem; opacity: .9; margin-bottom: 36px; }
+    .cta-form { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .cta-form input {
+      padding: 14px 20px; border-radius: 10px; border: none;
+      font-size: 1rem; width: 280px; outline: none;
+    }
+    .cta-form button {
+      background: #fff; color: #4f46e5; padding: 14px 32px;
+      border: none; border-radius: 10px; font-weight: 700;
+      font-size: 1rem; cursor: pointer; transition: transform .2s;
+    }
+    .cta-form button:hover { transform: translateY(-2px); }
+
+    /* MODAL */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.5); z-index: 999;
+      align-items: center; justify-content: center;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal {
+      background: #fff; border-radius: 16px; padding: 40px;
+      width: 90%; max-width: 420px; text-align: center; position: relative;
+      animation: popIn .3s ease;
+    }
+    @keyframes popIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to   { transform: scale(1);   opacity: 1; }
+    }
+    .modal h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: 10px; color: #4f46e5; }
+    .modal p  { color: #555; margin-bottom: 24px; }
+    .modal input {
+      width: 100%; padding: 12px 16px; border: 1px solid #d1d5db;
+      border-radius: 8px; font-size: 1rem; margin-bottom: 12px; outline: none;
+    }
+    .modal input:focus { border-color: #4f46e5; }
+    .modal-btn {
+      width: 100%; padding: 13px; background: #4f46e5; color: #fff;
+      border: none; border-radius: 8px; font-size: 1rem;
+      font-weight: 700; cursor: pointer; transition: background .2s;
+    }
+    .modal-btn:hover { background: #3730a3; }
+    .modal-close {
+      position: absolute; top: 14px; right: 18px;
+      font-size: 1.4rem; cursor: pointer; color: #888; background: none; border: none;
+    }
+    .toast {
+      display: none; position: fixed; bottom: 30px; right: 30px;
+      background: #22c55e; color: #fff; padding: 14px 24px;
+      border-radius: 10px; font-weight: 600; z-index: 9999;
+      animation: slideUp .3s ease;
+    }
+    .toast.show { display: block; }
+    @keyframes slideUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to   { transform: translateY(0);    opacity: 1; }
+    }
+    .error { border-color: #ef4444 !important; }
+    .error-msg { color: #ef4444; font-size: .85rem; margin-top: -8px; margin-bottom: 10px; text-align: left; }
+
+    /* FOOTER */
+    footer {
+      background: #1e1b4b; color: #aaa; text-align: center;
+      padding: 30px 20px; font-size: .9rem;
+    }
+    footer span { color: #fff; font-weight: 600; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">🚀 CampaignPro</div>
+    <ul>
+      <li><a href="#features">Imkoniyatlar</a></li>
+      <li><a href="#how">Qanday Ishlaydi</a></li>
+      <li><a href="#testimonials">Sharhlar</a></li>
+    </ul>
+    <a href="#" class="nav-btn" onclick="openModal(); return false;">Boshlash</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>Haqiqatan Natija Beradigan<br/>Kampaniyalarni Ishga Tushiring</h1>
+    <p>Marketing kampaniyalaringizni rejalashtirish, boshqarish va o'stirish uchun yagona platforma.</p>
+    <div class="hero-btns">
+      <a href="#" class="btn-primary" onclick="openModal(); return false;">Bepul Boshlash</a>
+      <a href="#how" class="btn-outline" onclick="smoothScroll('how'); return false;">Qanday Ishlashini Ko'rish</a>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats">
+    <div class="stat"><h2>10K+</h2><p>Faol Kampaniyalar</p></div>
+    <div class="stat"><h2>98%</h2><p>Mijozlar Mamnuniyati</p></div>
+    <div class="stat"><h2>3x</h2><p>O'rtacha ROI O'sishi</p></div>
+    <div class="stat"><h2>50+</h2><p>Qamrab Olingan Mamlakatlar</p></div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features" id="features">
+    <h2>Muvaffaqiyat Uchun Kerak Bo'lgan Hamma Narsa</h2>
+    <p class="sub">Zamonaviy marketologlar uchun yaratilgan kuchli vositalar</p>
+    <div class="cards">
+      <div class="card">
+        <div class="icon">🎯</div>
+        <h3>Aqlli Nishonlash</h3>
+        <p>Sun'iy intellekt yordamida to'g'ri auditoriyaga to'g'ri vaqtda yeting.</p>
+      </div>
+      <div class="card">
+        <div class="icon">📊</div>
+        <h3>Real-Vaqt Tahlili</h3>
+        <p>Jonli boshqaruv paneli va amaliy ma'lumotlar bilan natijalarni kuzating.</p>
+      </div>
+      <div class="card">
+        <div class="icon">⚡</div>
+        <h3>Tezkor Avtomatlashtirish</h3>
+        <p>Takroriy vazifalarni avtomatlashtiring va asosiy narsaga — o'sishga e'tibor bering.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🔒</div>
+        <h3>Xavfsiz va Ishonchli</h3>
+        <p>Korporativ darajadagi xavfsizlik va 99.9% ishlash kafolati.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how" id="how">
+    <h2>Qanday Ishlaydi</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Ro'yxatdan O'ting</h3>
+        <p>60 soniyadan kam vaqtda bepul hisob yarating. Karta talab qilinmaydi.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Kampaniya Yarating</h3>
+        <p>Sudrab-tashlash qurilmamiz yordamida mukammal kampaniyangizni loyihalang.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Ishga Tushiring va Kuzating</h3>
+        <p>Darhol jonlantiring va natijalarni real vaqtda kuzatib boring.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h3>O'sing va Kengaytiring</h3>
+        <p>Maksimal ROI uchun kampaniyalaringizni optimallashtiring va kengaytiring.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials" id="testimonials">
+    <h2>Mijozlarimiz Nima Deydi</h2>
+    <div class="testi-cards">
+      <div class="testi">
+        <div class="stars">★★★★★</div>
+        <p>"CampaignPro atigi 2 oyda bizning mijozlarimizni 3 barobarga oshirdi. Tahlil qismi o'zi ham bunga arziydi!"</p>
+        <div class="testi-author">
+          <div class="avatar">S</div>
+          <div class="author-info"><strong>Sarvinoz M.</strong><span>Marketing Direktori</span></div>
+        </div>
+      </div>
+      <div class="testi">
+        <div class="stars">★★★★★</div>
+        <p>"Ishlatish juda oson. Birinchi kampaniyamizni bir soatdan kam vaqtda ishga tushirdik."</p>
+        <div class="testi-author">
+          <div class="avatar">J</div>
+          <div class="author-info"><strong>Jasur K.</strong><span>Startup Asoschisi</span></div>
+        </div>
+      </div>
+      <div class="testi">
+        <div class="stars">★★★★★</div>
+        <p>"Avtomatlashtirish xususiyatlari bizga haftasiga 20+ soat tejadi. Bu haqiqatan ham o'yin o'zgartiruvchi."</p>
+        <div class="testi-author">
+          <div class="avatar">L</div>
+          <div class="author-info"><strong>Laylo T.</strong><span>E-tijorat Menejeri</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" id="cta">
+    <h2>Kampaniyangizni O'stirishga Tayyormisiz?</h2>
+    <p>CampaignPro'dan foydalanayotgan 10,000+ marketologga qo'shiling. Bugun bepul boshlang.</p>
+    <div class="cta-form">
+      <input type="email" id="ctaEmail" placeholder="Email manzilingizni kiriting" />
+      <button onclick="submitCTA()">Bepul Boshlash →</button>
+    </div>
+    <p id="ctaError" style="color:#fca5a5;margin-top:10px;display:none;">Iltimos, to'g'ri email manzil kiriting.</p>
+  </section>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <h3>🚀 Bepul Boshlash</h3>
+      <p>Hisobingizni yarating va bugun birinchi kampaniyangizni ishga tushiring!</p>
+      <input type="text" id="modalName" placeholder="To'liq ismingiz" />
+      <p class="error-msg" id="nameErr" style="display:none">Ism kiritish shart.</p>
+      <input type="email" id="modalEmail" placeholder="Email manzilingiz" />
+      <p class="error-msg" id="emailErr" style="display:none">To'g'ri email kiriting.</p>
+      <button class="modal-btn" onclick="submitModal()">Bepul Hisob Yaratish →</button>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast">✅ Tabriklaymiz! CampaignPro'ga xush kelibsiz 🎉</div>
+
+  <script>
+    function openModal() {
+      document.getElementById('modalOverlay').classList.add('active');
+      document.getElementById('modalName').value = '';
+      document.getElementById('modalEmail').value = '';
+      document.getElementById('nameErr').style.display = 'none';
+      document.getElementById('emailErr').style.display = 'none';
+    }
+    function closeModal() {
+      document.getElementById('modalOverlay').classList.remove('active');
+    }
+    function closeModalOutside(e) {
+      if (e.target.id === 'modalOverlay') closeModal();
+    }
+    function submitModal() {
+      const name  = document.getElementById('modalName');
+      const email = document.getElementById('modalEmail');
+      const nameErr  = document.getElementById('nameErr');
+      const emailErr = document.getElementById('emailErr');
+      let valid = true;
+      if (!name.value.trim()) {
+        name.classList.add('error'); nameErr.style.display = 'block'; valid = false;
+      } else { name.classList.remove('error'); nameErr.style.display = 'none'; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
+        email.classList.add('error'); emailErr.style.display = 'block'; valid = false;
+      } else { email.classList.remove('error'); emailErr.style.display = 'none'; }
+      if (!valid) return;
+      closeModal();
+      showToast();
+    }
+    function submitCTA() {
+      const input = document.getElementById('ctaEmail');
+      const err   = document.getElementById('ctaError');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value)) {
+        err.style.display = 'block'; return;
+      }
+      err.style.display = 'none';
+      input.value = '';
+      showToast();
+    }
+    function showToast() {
+      const t = document.getElementById('toast');
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3500);
+    }
+    function smoothScroll(id) {
+      document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 <span>CampaignPro</span>. Barcha huquqlar himoyalangan. O'sishingizga yordam berish uchun yaratilgan.</p>
+  </footer>
+
+</body>
+</html>
